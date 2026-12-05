@@ -56,9 +56,9 @@ function framed(cfg, ctx) {
       </div>
       <figure class="hero__frame" data-hero-frame>
         <div class="hero__media" data-hero-media>
-          ${picture({ src: h.image, alt: h.alt || '', eager: true, position: h.imagePosition, sizes: '(min-width: 1024px) 34vw, 100vw', width: 1600, height: 2000, cls: 'hero__picture', imgCls: 'hero__img' })}
+          ${picture({ src: h.image, alt: h.alt || '', eager: true, position: h.imagePosition, sizes: '(min-width: 1024px) 100vw, 100vw', width: 1600, height: 2000, cls: 'hero__picture', imgCls: 'hero__img' })}
+          <span class="hero__shade" aria-hidden="true"></span>
         </div>
-        <span class="hero__shade" aria-hidden="true"></span>
         ${h.caption ? `<figcaption class="hero__caption label" data-hero-caption>Recent project — ${esc(h.caption)}</figcaption>` : ''}
         ${sampleTag(cfg, h)}
       </figure>
@@ -76,8 +76,8 @@ function fullbleed(cfg, ctx) {
   <figure class="hero__bg" data-hero-frame>
     <div class="hero__media" data-hero-media>
       ${picture({ src: h.imageWide || h.image, alt: h.alt || '', eager: true, position: h.imagePosition, sizes: '100vw', width: 2400, height: 1350, cls: 'hero__picture', imgCls: 'hero__img' })}
+      <span class="hero__shade" aria-hidden="true"></span>
     </div>
-    <span class="hero__shade" aria-hidden="true"></span>
     ${sampleTag(cfg, h)}
   </figure>
   <div class="hero__grid wrap">

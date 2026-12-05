@@ -152,7 +152,7 @@
   aspect-ratio: 4 / 5;
 }
 .hero--framed .hero__shade {
-  background: linear-gradient(to top, rgb(31 30 28 / 0.45), rgb(31 30 28 / 0) 60%);
+  background: linear-gradient(to top, rgb(31 30 28 / 0.45), rgb(31 30 28 / 0) 70%);
   opacity: 0;
 }
 .hero--framed .hero__caption {
@@ -218,6 +218,53 @@
   .hero--framed .hero__caption {
     left: 24px;
   }
+}
+
+/* Load wipe: the photograph is revealed from the bottom (--rv 0 → 1) */
+.hero--framed .hero__media {
+  clip-path: inset(calc((1 - var(--rv, 1)) * 100%) 0 0 0);
+}
+
+/* ---- Desktop State B: the media layer spans the whole stage and is clipped to the frame box.
+   JS animates --ct/--cr/--cb/--cl from the frame rect to 0 while transforming the picture
+   from "cover the frame" to "cover the stage" — no layout work per frame. ---- */
+.hero-pinned .hero--framed .hero__frame {
+  position: static;
+}
+.hero-pinned .hero--framed .hero__media {
+  z-index: 0;
+  clip-path: inset(
+    calc(var(--ct, 0px) + (1 - var(--rv, 1)) * var(--fh, 0px)) var(--cr, 0px) var(--cb, 0px) var(--cl, 0px)
+  );
+}
+.hero-pinned .hero--framed .hero__picture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.hero-pinned .hero--framed .hero__img {
+  will-change: transform;
+}
+.hero-pinned .hero--framed .hero__copy,
+.hero-pinned .hero--framed .hero__foot {
+  z-index: 2;
+}
+.hero-pinned .hero--framed .hero__caption {
+  left: var(--margin);
+  bottom: 96px;
+}
+.hero-pinned .hero--framed .sample-tag {
+  right: calc(var(--cr, 0px) + 12px);
+  bottom: calc(var(--cb, 0px) + 10px);
+}
+/* Curtain: the next section is pulled up into the pin's last 100vh and slides over the image */
+.hero-pinned .after-hero {
+  position: relative;
+  z-index: 3;
+  margin-top: -100vh;
+  background: var(--stone);
+  box-shadow: 0 -1px 0 var(--stone-line);
 }
 
 /* ================= Variant B: Full-bleed ================= */

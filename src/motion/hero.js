@@ -202,7 +202,7 @@ function scrollFullbleed(hero, img) {
     const amt = isMobile ? 6 : 8;
     gsap.set(img.closest('picture'), { display: 'block', height: `${100 + amt}%`, y: `-${amt / 2}%` });
     const tl = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    tl.to(img.closest('picture'), { yPercent: amt / 2 + amt / 2, ease: 'none' }, 0).to(copy, { yPercent: -20, autoAlpha: 0, ease: 'none', duration: 0.6 }, 0);
+    tl.to(img.closest('picture'), { yPercent: amt / 2 + amt / 2, ease: 'none' }, 0).to(copy, { yPercent: -20, autoAlpha: 0, ease: 'none', duration: 0.4 }, 0);
     return () => {
       tl.scrollTrigger?.kill();
       tl.kill();
