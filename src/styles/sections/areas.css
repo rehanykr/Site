@@ -1,0 +1,39 @@
+.areas__head {
+  grid-column: 1 / -1;
+}
+.areas__body {
+  grid-column: 1 / -1;
+}
+.areas__list {
+  columns: 2;
+  column-gap: var(--gutter);
+  border-top: 1px solid var(--charcoal);
+}
+.areas__list li {
+  break-inside: avoid;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--stone-line);
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-weight: 360;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+}
+.areas__note {
+  margin-top: 32px;
+  color: var(--charcoal-soft);
+}
+.areas__note .ilink {
+  color: var(--charcoal);
+}
+@media (min-width: 1024px) {
+  .areas__head {
+    grid-column: 1 / span 5;
+  }
+  .areas__body {
+    grid-column: 7 / span 6;
+    padding-top: 8px;
+  }
+  .areas .section-head {
+    margin-bottom: 0;
+  }
+}

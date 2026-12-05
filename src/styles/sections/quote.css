@@ -1,0 +1,111 @@
+.quote__head {
+  grid-column: 1 / -1;
+}
+.quote__head .section-head {
+  margin-bottom: 24px;
+}
+.quote__intro {
+  color: var(--charcoal-soft);
+  max-width: 38ch;
+}
+.quote__inline {
+  grid-column: 1 / -1;
+  margin-top: 56px;
+}
+.quote__step {
+  color: var(--charcoal-soft);
+}
+.quote__q {
+  margin: 12px 0 28px;
+}
+.quote__call {
+  margin-top: 24px;
+  color: var(--charcoal-soft);
+}
+.quote__call .ilink {
+  color: var(--charcoal);
+}
+@media (min-width: 1024px) {
+  .quote__head {
+    grid-column: 1 / span 5;
+  }
+  .quote__inline {
+    grid-column: 7 / span 6;
+    margin-top: 0;
+    padding-top: 8px;
+  }
+}
+
+/* Option rows: shared by the inline question and the sheet */
+.q-options {
+  display: grid;
+  border-top: 1px solid var(--stone-line);
+}
+.q-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 60px;
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--stone-line);
+  text-align: left;
+  font-size: 1.05rem;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    padding var(--dur-fast) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.q-opt__key {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid var(--stone-line);
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--charcoal-soft);
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.q-opt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .q-opt:hover {
+    padding-left: 12px;
+  }
+  .q-opt:hover .q-opt__key {
+    border-color: var(--charcoal);
+    color: var(--charcoal);
+  }
+}
+.q-opt[aria-pressed='true'],
+.q-opt.is-selected {
+  background: var(--accent-tint);
+  padding-left: 12px;
+}
+.q-opt[aria-pressed='true']::after,
+.q-opt.is-selected::after {
+  transform: scaleY(1);
+}
+.q-opt[aria-pressed='true'] .q-opt__key,
+.q-opt.is-selected .q-opt__key {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
+}
+@media (hover: none) {
+  .q-opt__key {
+    display: none;
+  }
+}

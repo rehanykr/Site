@@ -1,0 +1,64 @@
+.process__rail {
+  position: relative;
+}
+.process__line {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  top: 28px;
+  bottom: 28px;
+  background: var(--charcoal);
+  transform-origin: top;
+}
+.process__steps {
+  display: grid;
+  gap: 56px;
+}
+.step {
+  position: relative;
+  padding-left: 40px;
+}
+.step__num {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-weight: 300;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1;
+  background: var(--stone);
+  padding-block: 4px;
+}
+.step__name {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 40, 'WONK' 0;
+  font-weight: 380;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.step__desc {
+  margin-top: 8px;
+  color: var(--charcoal-soft);
+  max-width: 28ch;
+}
+@media (min-width: 1024px) {
+  .process__steps {
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+  .step {
+    padding-left: 0;
+  }
+  .step__num {
+    padding-right: 20px;
+  }
+  .process__line {
+    top: calc(clamp(2.25rem, 4vw, 3.5rem) / 2 + 4px);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 1px;
+    transform-origin: left;
+  }
+}

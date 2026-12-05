@@ -1,0 +1,33 @@
+/* Self-hosted variable fonts (fontsource). "full" = wght + opsz + SOFT + WONK axes; only the latin subset downloads. */
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/inter-tight/wght.css';
+
+/* Metric-matched fallbacks so the swap does not shift layout.
+   Fraunces: ascent 1956 / descent 510 / UPM 2000, avg advance .509em. Georgia avg ≈ .47em → size-adjust 108%.
+   Inter Tight: ascent 1984 / descent 494 / UPM 2048, avg advance .424em. Arial avg ≈ .465em → size-adjust 91%. */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Georgia'), local('Times New Roman'), local('Noto Serif'), local('DejaVu Serif');
+  size-adjust: 108%;
+  ascent-override: 90.5%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Fallback';
+  font-style: italic;
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Times New Roman Italic'), local('Noto Serif Italic'), local('DejaVu Serif Italic');
+  size-adjust: 106%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  src: local('Arial'), local('Helvetica'), local('Roboto'), local('Liberation Sans'), local('DejaVu Sans');
+  size-adjust: 91%;
+  ascent-override: 106.5%;
+  descent-override: 26.5%;
+  line-gap-override: 0%;
+}

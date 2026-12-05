@@ -1,0 +1,22 @@
+@layer reset, tokens, base, layout, components, sections, utilities;
+
+@import 'lenis/dist/lenis.css' layer(reset);
+@import './fonts.css';
+@import './tokens.css' layer(tokens);
+@import './base.css' layer(base);
+@import './components.css' layer(components);
+@import './sections/nav.css' layer(sections);
+@import './sections/hero.css' layer(sections);
+@import './sections/statement.css' layer(sections);
+@import './sections/services.css' layer(sections);
+@import './sections/anatomy.css' layer(sections);
+@import './sections/materials.css' layer(sections);
+@import './sections/process.css' layer(sections);
+@import './sections/work.css' layer(sections);
+@import './sections/reviews.css' layer(sections);
+@import './sections/areas.css' layer(sections);
+@import './sections/quote.css' layer(sections);
+@import './sections/faq.css' layer(sections);
+@import './sections/cta.css' layer(sections);
+@import './sections/footer.css' layer(sections);
+@import './sections/overlays.css' layer(sections);
