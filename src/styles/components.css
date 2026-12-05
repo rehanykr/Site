@@ -1,0 +1,147 @@
+/* ---------- Pills (all buttons) ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform 0.15s var(--ease);
+}
+.pill:active {
+  transform: scale(0.97);
+}
+.pill .icon {
+  flex: none;
+}
+.pill--fill {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+@media (hover: hover) {
+  .pill--fill:hover {
+    background: var(--accent-hover);
+  }
+}
+.pill--fill:active {
+  background: var(--accent-pressed);
+}
+.pill--light {
+  background: var(--white);
+  color: var(--ink);
+  border-color: color-mix(in oklch, var(--line) 70%, white);
+  box-shadow: 0 1px 2px rgb(43 39 36 / 0.06);
+}
+@media (hover: hover) {
+  .pill--light:hover {
+    border-color: var(--line);
+  }
+}
+.pill--block {
+  width: 100%;
+  min-height: 52px;
+}
+
+/* ---------- Text link with a chevron that nudges ---------- */
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.tlink__chev {
+  transition: transform var(--dur) var(--ease);
+}
+@media (hover: hover) {
+  .tlink:hover .tlink__chev {
+    transform: translateX(3px);
+  }
+}
+.tlink[aria-expanded='true'] .tlink__chev {
+  transform: rotate(90deg);
+}
+
+/* ---------- Chip ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Empty photo slot (no fake images, ever) ---------- */
+.photo-slot {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(var(--stone-deep), var(--stone-deep)) padding-box,
+    repeating-linear-gradient(-45deg, rgb(43 39 36 / 0.05) 0 1px, transparent 1px 10px);
+  background-blend-mode: normal;
+  color: var(--muted);
+  text-align: center;
+}
+.photo-slot__label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---------- Demo bar ---------- */
+.demo {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: var(--demo-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 48px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.demo p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.demo a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.demo__close {
+  position: absolute;
+  right: 4px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.has-demo body {
+  padding-top: var(--demo-h);
+}

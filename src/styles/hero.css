@@ -1,0 +1,196 @@
+/* Hero: label → headline → one line → two actions → the recent-projects carousel.
+   The background fades from white into the brand colour behind the carousel. */
+.hero {
+  position: relative;
+  padding-top: calc(var(--nav-top) + var(--nav-h) + clamp(28px, 5vh, 56px));
+  padding-bottom: clamp(32px, 5vw, 64px);
+  background: linear-gradient(
+    to bottom,
+    var(--white) 0%,
+    var(--white) 34%,
+    color-mix(in oklch, var(--accent) 10%, white) 52%,
+    color-mix(in oklch, var(--accent) 55%, white) 74%,
+    var(--accent) 100%
+  );
+}
+.hero__label {
+  margin-bottom: 14px;
+}
+.hero__title {
+  font-size: var(--fs-h1);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  max-width: 13ch;
+}
+.hero__support {
+  margin-top: 16px;
+  max-width: 36rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 24px;
+}
+.hero__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.hero__contact[hidden] {
+  display: none;
+}
+
+/* ---------- Carousel ---------- */
+.hero__show {
+  margin-top: clamp(24px, 4vw, 40px);
+  padding-inline: 16px;
+}
+.show {
+  position: relative;
+  max-width: 1376px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--stone-deep);
+  box-shadow:
+    0 0 0 3px rgb(255 255 255 / 0.65),
+    var(--shadow);
+  touch-action: pan-y;
+  isolation: isolate;
+}
+.show:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+@media (min-width: 768px) {
+  .show {
+    aspect-ratio: 16 / 8;
+    border-radius: var(--r-lg);
+  }
+}
+@media (min-width: 1024px) {
+  .hero__show {
+    padding-inline: 32px;
+  }
+  /* keep the whole carousel (and its caption) on the first screen */
+  .show {
+    aspect-ratio: auto;
+    height: clamp(340px, 46vh, 540px);
+  }
+}
+.show__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.show__slide.is-active {
+  opacity: 1;
+}
+.show__media,
+.show__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* caption sits on a soft shade over real photos; dark text on empty slots */
+.show__slide::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.45), transparent);
+  pointer-events: none;
+}
+.show__slide--empty::after {
+  display: none;
+}
+.show__cap {
+  position: absolute;
+  left: 16px;
+  right: 96px;
+  bottom: 14px;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--white);
+}
+.show__slide--empty .show__cap {
+  color: var(--ink);
+}
+@media (min-width: 768px) {
+  .show__cap {
+    left: 24px;
+    bottom: 20px;
+    font-size: 14px;
+  }
+}
+.show__chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  background: rgb(43 39 36 / 0.6);
+  color: var(--white);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (min-width: 768px) {
+  .show__chip {
+    top: 20px;
+    left: 20px;
+  }
+}
+.show__dots {
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  z-index: 2;
+  display: flex;
+}
+@media (min-width: 768px) {
+  .show__dots {
+    right: 14px;
+    bottom: 8px;
+  }
+}
+/* 44px tap targets around small dots; the active one stretches */
+.show__dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+}
+.show__dot::before {
+  content: '';
+  width: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.55);
+  transition:
+    width var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+.show__dot[aria-current='true']::before {
+  width: 20px;
+  background: var(--white);
+}
+.show__slide--empty ~ .show__dots .show__dot::before {
+  background: rgb(43 39 36 / 0.3);
+}
+.show__slide--empty ~ .show__dots .show__dot[aria-current='true']::before {
+  background: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .show__slide {
+    transition: none;
+  }
+}

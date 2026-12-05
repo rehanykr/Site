@@ -1,0 +1,8 @@
+@layer reset, tokens, base, components, sections;
+@import '@fontsource-variable/fraunces/opsz.css' layer(base);
+@import '@fontsource-variable/manrope/index.css' layer(base);
+@import './tokens.css' layer(tokens);
+@import './base.css' layer(base);
+@import './components.css' layer(components);
+@import './nav.css' layer(sections);
+@import './hero.css' layer(sections);

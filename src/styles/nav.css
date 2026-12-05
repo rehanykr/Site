@@ -1,0 +1,201 @@
+/* Floating rounded bar, inset 12px; stays put (no hide-on-scroll) */
+.nav {
+  position: fixed;
+  top: calc(var(--demo-h) + var(--nav-top));
+  left: 12px;
+  right: 12px;
+  z-index: 50;
+  pointer-events: none;
+}
+.nav__bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--maxw);
+  height: var(--nav-h);
+  margin-inline: auto;
+  padding: 0 8px 0 18px;
+  border-radius: var(--r-lg);
+  background: rgb(255 255 255 / 0.92);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  box-shadow: var(--shadow-bar);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+}
+.brand__logo {
+  height: 24px;
+  width: auto;
+}
+.brand__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.brand__mark {
+  color: var(--accent);
+}
+.nav__links {
+  display: none;
+}
+.nav__cta {
+  display: none;
+}
+.nav__menu {
+  min-height: 44px;
+  padding: 0 14px 0 16px;
+  gap: 10px;
+  box-shadow: none;
+  border-color: rgb(43 39 36 / 0.06);
+}
+.nav__menu-icon {
+  display: grid;
+}
+.nav__menu-icon > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.3s var(--ease);
+}
+.nav__menu-close {
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+.menu-open .nav__menu-open {
+  opacity: 0;
+  transform: rotate(45deg);
+}
+.menu-open .nav__menu-close {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .nav__bar {
+    padding: 0 8px 0 24px;
+  }
+  .brand__logo {
+    height: 28px;
+  }
+  .nav__links {
+    display: flex;
+    gap: 4px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .nav__bar {
+    position: relative;
+  }
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent-ink);
+    transition: background-color var(--dur) var(--ease);
+  }
+  .nav__link:hover {
+    background: var(--accent-tint);
+  }
+  .nav__cta {
+    display: inline-flex;
+  }
+  .nav__menu {
+    display: none;
+  }
+}
+/* middle widths: the links don't fit centred, so they sit after the logo */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav__links {
+    position: static;
+    transform: none;
+    margin-right: auto;
+  }
+  .brand {
+    margin-right: 8px;
+  }
+}
+
+/* ---------- Mobile menu ---------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--demo-h) + var(--nav-top) + var(--nav-h) + 24px) 20px calc(24px + env(safe-area-inset-bottom));
+  background: rgb(255 255 255 / 0.97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu[hidden] {
+  display: none;
+}
+.menu-open body {
+  overflow: hidden;
+}
+.menu__inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: 560px;
+  width: 100%;
+  margin-inline: auto;
+}
+.menu__link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 14px;
+  border-bottom: 1px solid color-mix(in oklch, var(--line) 70%, white);
+  -webkit-tap-highlight-color: transparent;
+}
+.menu__text {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--accent-ink);
+}
+.menu__num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.menu__foot {
+  margin-top: auto;
+  padding-top: 32px;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+.menu__phone {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--accent-ink);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .menu {
+    display: none !important;
+  }
+}
