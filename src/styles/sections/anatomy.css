@@ -192,3 +192,21 @@
     display: block;
   }
 }
+
+/* Scroll-built (desktop, motion allowed): GSAP owns opacity, so no CSS transitions here */
+@media (min-width: 1024px) {
+  /* the closing line takes the captions' place once the roof is complete */
+  .anatomy.is-animated .anatomy__end {
+    display: block;
+    grid-column: 9 / span 4;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+  .anatomy.is-animated .roof-svg .lay,
+  .anatomy.is-animated .anatomy__cap {
+    transition: none;
+  }
+}
+.anatomy__step .roof-svg .lay {
+  transition: none;
+}
